@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌌 Kosmos Pola: Sains, Matematika & Ayat Kauniyah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- KaTeX for beautiful LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        cosmic: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            800: '#1e1b4b',
+                            900: '#311042',
+                            950: '#0b071e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(15, 11, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b071e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6d28d9;
+        }
+    </style>
+</head>
+<body class="bg-cosmic-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-purple-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-white/10 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🌌</span>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">KOSMOS POLA</h1>
+                    <p class="text-xs text-slate-400">Sains, Matematika, dan Rahasia Keteraturan Ilahi</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Sound control Toggle -->
+                <button id="soundToggle" onclick="toggleMute()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition text-sm text-purple-300">
+                    <span id="soundIcon">🔊</span>
+                    <span id="soundLabel">Suara Aktif</span>
+                </button>
+                <div class="text-xs text-slate-400 font-mono">Ver 1.0 (2026)</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero -->
+    <section class="relative overflow-hidden py-16 px-4 border-b border-white/5 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/30 via-cosmic-950 to-cosmic-950">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&q=80')] opacity-5 mix-blend-color-dodge pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block px-4 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-xs font-semibold uppercase tracking-wider mb-4">Ayat-Ayat Kauniyah</span>
+            <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-6 leading-tight">
+                Mengapa Alam Semesta <br>
+                <span class="bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 bg-clip-text text-transparent">Penuh Dengan Pola?</span>
+            </h2>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Dari rotasi galaksi raksasa hingga simetri molekul kristal garam, alam semesta bekerja secara konsisten melalui aturan matematika yang anggun. Mari kita telusuri bagaimana sains, filsafat, dan wahyu membaca keteraturan ini.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#eksplorasi" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-semibold transition shadow-lg shadow-purple-900/40 hover:shadow-purple-500/30 flex items-center gap-2" onclick="playClick()">
+                    <span>🕹️ Mulai Eksperimen</span>
+                </a>
+                <a href="#kuis" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 font-semibold transition border border-white/10 flex items-center gap-2" onclick="playClick()">
+                    <span>📝 Uji Pemahaman (Kuis)</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="sticky top-[73px] z-40 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex overflow-x-auto divide-x divide-white/5 scrollbar-none">
+            <button onclick="switchTab('tab-sains')" id="btn-tab-sains" class="tab-btn flex-1 min-w-[150px] py-4 text-center font-bold text-sm text-purple-400 border-b-2 border-purple-500 transition-all">
+                🌿 1. Eksplorasi Pola
+            </button>
+            <button onclick="switchTab('tab-kauniyah')" id="btn-tab-kauniyah" class="tab-btn flex-1 min-w-[150px] py-4 text-center font-bold text-sm text-slate-400 hover:text-purple-300 border-b-2 border-transparent transition-all">
+                📖 2. Ayat Kauniyah
+            </button>
+            <button onclick="switchTab('tab-realitas')" id="btn-tab-realitas" class="tab-btn flex-1 min-w-[150px] py-4 text-center font-bold text-sm text-slate-400 hover:text-purple-300 border-b-2 border-transparent transition-all">
+                🌓 3. Dua Realitas
+            </button>
+            <button onclick="switchTab('tab-kuis')" id="btn-tab-kuis" class="tab-btn flex-1 min-w-[150px] py-4 text-center font-bold text-sm text-slate-400 hover:text-purple-300 border-b-2 border-transparent transition-all">
+                🏆 4. Tantangan Kuis
+            </button>
+        </div>
+    </div>
+
+    <!-- Content Sections Container -->
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-12">
+
+        <!-- TAB 1: EKSPLORASI POLA (SAINS & SIMULASI) -->
+        <section id="tab-sains" class="tab-content space-y-12">
+            
+            <!-- Pengenalan Pola -->
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex items-center gap-2 text-purple-400 font-bold tracking-wider uppercase text-sm">
+                        <span>🧬 FISIKA & BIOLOGI</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-white">Bagaimana Hukum Alam Menciptakan Keteraturan?</h3>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        Secara ilmiah, pola muncul karena <strong>hukum-hukum alam bekerja secara konsisten</strong>. Jika aturan mendasar fisika berubah-ubah secara konstan, semesta akan runtuh dalam chaos total.
+                    </p>
+                    
+                    <!-- Diagram Alir Dinamis -->
+                    <div class="p-6 rounded-2xl bg-indigo-950/40 border border-indigo-500/20 space-y-4">
+                        <h4 class="font-bold text-indigo-300 flex items-center gap-2">🔄 Rantai Kausalitas Terbentuknya Pola</h4>
+                        <div class="grid grid-cols-4 gap-2 text-center text-xs font-mono">
+                            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                                <span class="block text-lg mb-1">⚖️</span>
+                                <span class="font-semibold text-slate-200">Hukum Konsisten</span>
+                            </div>
+                            <div class="flex items-center justify-center text-purple-400 text-xl">➡️</div>
+                            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                                <span class="block text-lg mb-1">🔄</span>
+                                <span class="font-semibold text-slate-200">Peristiwa Berulang</span>
+                            </div>
+                            <div class="flex items-center justify-center text-purple-400 text-xl">➡️</div>
+                            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 col-span-2 sm:col-span-1">
+                                <span class="block text-lg mb-1">📐</span>
+                                <span class="font-semibold text-purple-300">Pola Terbaca</span>
+                            </div>
+                            <div class="flex items-center justify-center text-purple-400 text-xl hidden sm:flex">➡️</div>
+                            <div class="p-3 rounded-lg bg-purple-900/50 border border-purple-500/30 col-span-2 sm:col-span-1">
+                                <span class="block text-lg mb-1">🌌</span>
+                                <span class="font-semibold text-purple-200">Keteraturan Semesta</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl border border-white/5 bg-white/5">
+                            <h5 class="font-bold text-white mb-2">🍎 Mengapa Pohon Bercabang?</h5>
+                            <p class="text-sm text-slate-400">Efisiensi maksimal! Aturan sederhana meminimalkan penggunaan energi namun memaksimalkan penyerapan cahaya matahari dan distribusi air.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-white/5 bg-white/5">
+                            <h5 class="font-bold text-white mb-2">💎 Mengapa Atom Membentuk Kristal?</h5>
+                            <p class="text-sm text-slate-400">Garam berbentuk kubus bukan karena ia "memilih", melainkan karena interaksi muatan elektromagnetik mencari titik energi paling stabil secara geometri.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 p-6 rounded-3xl glass relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <span class="text-xs font-mono text-purple-400 mb-2 block">🌌 EFEKTIVITAS MATEMATIKA</span>
+                    <blockquote class="italic text-slate-200 text-lg mb-6 leading-relaxed relative">
+                        "The unreasonable effectiveness of mathematics in the natural sciences is a wonderful gift which we neither understand nor deserve."
+                    </blockquote>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center font-bold text-purple-400">EW</div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Eugene Wigner</p>
+                            <p class="text-xs text-slate-400">Pemenang Nobel Fisika</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Demonstrations Grid -->
+            <div id="eksplorasi" class="pt-8 border-t border-white/5">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-extrabold text-white">🕹️ Lab Eksperimen Pola Alam</h3>
+                    <p class="text-sm text-slate-400 mt-1">Gunakan slider interaktif di bawah ini untuk melihat bagaimana matematika melahirkan keindahan biologis.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Simulation 1: Fractal Tree -->
+                    <div class="p-6 rounded-3xl glass flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">Percabangan Organik</span>
+                                <h4 class="text-xl font-bold text-white mt-2">Fraktal Percabangan Pohon</h4>
+                            </div>
+                            <span class="text-2xl">🌱</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-6">Aturan sederhana: <em>"Setiap cabang melahirkan dua cabang baru dengan sudut tertentu"</em>. Aturan ini berulang secara rekursif menghasilkan kompleksitas visual pohon.</p>
+                        
+                        <!-- Canvas Container -->
+                        <div class="bg-black/40 rounded-2xl flex items-center justify-center p-4 border border-white/5 mb-6 min-h-[300px]">
+                            <canvas id="canvasFractal" width="350" height="300" class="max-w-full rounded-lg"></canvas>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-2">
+                                    <span class="text-slate-300">Sudut Cabang ($ \theta $):</span>
+                                    <span id="valAngle" class="text-emerald-400 font-bold">25°</span>
+                                </div>
+                                <input type="range" id="inputAngle" min="5" max="90" value="25" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2" oninput="updateFractal()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-2">
+                                    <span class="text-slate-300">Kedalaman Rekursif ($ d $):</span>
+                                    <span id="valDepth" class="text-emerald-400 font-bold">8</span>
+                                </div>
+                                <input type="range" id="inputDepth" min="2" max="11" value="8" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2" oninput="updateFractal()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulation 2: Fibonacci Phyllotaxis -->
+                    <div class="p-6 rounded-3xl glass flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-xs font-semibold">Fibonacci / Sudut Emas</span>
+                                <h4 class="text-xl font-bold text-white mt-2">Sudut Emas Phyllotaxis</h4>
+                            </div>
+                            <span class="text-2xl">🌻</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-6">Hanya pada Sudut Emas $137.5^\circ$ tumbuhan (seperti bunga matahari/pinus) dapat memadatkan benihnya secara efisien tanpa celah terbuang.</p>
+                        
+                        <!-- Canvas Container -->
+                        <div class="bg-black/40 rounded-2xl flex items-center justify-center p-4 border border-white/5 mb-6 min-h-[300px]">
+                            <canvas id="canvasFibonacci" width="350" height="300" class="max-w-full rounded-lg"></canvas>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-2">
+                                    <span class="text-slate-300">Sudut Rotasi ($ \theta_{rot} $):</span>
+                                    <span id="valRotate" class="text-violet-400 font-bold">137.5° (Sudut Emas)</span>
+                                </div>
+                                <input type="range" id="inputRotate" min="130" max="145" step="0.1" value="137.5" class="w-full accent-violet-500 bg-slate-800 rounded-lg appearance-none h-2" oninput="updateFibonacci()">
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <button onclick="resetAngle(137.5)" class="px-3 py-1.5 rounded bg-violet-600/30 text-violet-300 hover:bg-violet-600/50 transition">Set Sudut Emas ($137.5^\circ$)</button>
+                                <button onclick="resetAngle(132.2)" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Set $132.2^\circ$</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: AYAT KAUNIYAH DIRECTORY -->
+        <section id="tab-kauniyah" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-3xl block mb-2">📖</span>
+                <h3 class="text-3xl font-extrabold text-white">Direktori Ayat Kauniyah</h3>
+                <p class="text-slate-400 text-sm mt-2">
+                    Al-Qur'an bukanlah kitab rumus matematika atau fisika, melainkan kitab petunjuk. Ayat-ayat berikut mengajak manusia mengamati keteraturan alam sebagai tanda kebesaran Sang Perancang.
+                </p>
+
+                <!-- Filter Category Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 mt-6">
+                    <button onclick="filterKauniyah('all')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-purple-600 text-white transition">Semua Pola</button>
+                    <button onclick="filterKauniyah('kosmik')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">Kosmik & Orbit</button>
+                    <button onclick="filterKauniyah('biologi')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">Biologi & Simetri</button>
+                    <button onclick="filterKauniyah('fisika')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">Fisika & Siklus</button>
+                </div>
+            </div>
+
+            <!-- Kauniyah Cards Grid -->
+            <div id="kauniyahContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="p-6 rounded-2xl glass glass-hover transition flex flex-col justify-between" data-cat="kosmik">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-300 border border-yellow-500/20 text-xs font-mono">1. Pola Keteraturan Alam</span>
+                            <span class="text-xl">📐</span>
+                        </div>
+                        <h4 class="font-bold text-white text-lg mb-2">Hukum Alam yang Konsisten</h4>
+                        <div class="p-3 rounded bg-black/30 border border-white/5 my-3">
+                            <p class="text-xs text-slate-400 italic font-medium">"Matahari beredar pada tempat peredarannya... Dan telah Kami tetapkan tempat-tempat orbit bagi bulan..."</p>
+                            <span class="text-[10px] text-yellow-400 font-mono block mt-1">(QS. Yasin: 38-40)</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 text-xs text-slate-300">
+                        <span class="font-bold text-purple-400">💡 Korelasi Sains:</span> Matahari tidak terbit sembarangan. Fase bulan konstan, menggerakkan pasang surut air laut dan penentuan kalender.
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-2xl glass glass-hover transition flex flex-col justify-between" data-cat="kosmik">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs font-mono">2. Pola Orbit Planet</span>
+                            <span class="text-xl">🪐</span>
+                        </div>
+                        <h4 class="font-bold text-white text-lg mb-2">Geometri Lintasan Orbit</h4>
+                        <div class="p-3 rounded bg-black/30 border border-white/5 my-3">
+                            <p class="text-xs text-slate-400 italic font-medium">"Dan Dialah yang menciptakan malam dan siang, matahari dan bulan. Masing-masing beredar pada garis edarnya."</p>
+                            <span class="text-[10px] text-yellow-400 font-mono block mt-1">(QS. Al-Anbiya: 33)</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 text-xs text-slate-300">
+                        <span class="font-bold text-purple-400">💡 Korelasi Sains:</span> Fisika klasik dan kuantum menjelaskan bagaimana interaksi gravitasi menjaga kestabilan planet agar tidak keluar dari jalur orbitnya.
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-2xl glass glass-hover transition flex flex-col justify-between" data-cat="biologi">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-mono">3. Pola Pertumbuhan Tanaman</span>
+                            <span class="text-xl">🌿</span>
+                        </div>
+                        <h4 class="font-bold text-white text-lg mb-2">Pertumbuhan Berpola Fibonacci</h4>
+                        <div class="p-3 rounded bg-black/30 border border-white/5 my-3">
+                            <p class="text-xs text-slate-400 italic font-medium">"Dan Dialah yang menurunkan air dari langit, lalu Kami tumbuhkan dengan air itu segala macam tumbuh-tumbuhan..."</p>
+                            <span class="text-[10px] text-yellow-400 font-mono block mt-1">(QS. Al-An'am: 99)</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 text-xs text-slate-300">
+                        <span class="font-bold text-purple-400">💡 Korelasi Sains:</span> Air + Cahaya + Kode DNA memandu pertumbuhan sel dengan formasi fraktal dan efisiensi rasio emas ($\phi \approx 1.618$).
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="p-6 rounded-2xl glass glass-hover transition flex flex-col justify-between" data-cat="biologi">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 rounded bg-pink-500/10 text-pink-300 border border-pink-500/20 text-xs font-mono">4. Pola Simetri Makhluk</span>
+                            <span class="text-xl">🌸</span>
+                        </div>
+                        <h4 class="font-bold text-white text-lg mb-2">Simetri Bilateral & Radial</h4>
+                        <div class="p-3 rounded bg-black/30 border border-white/5 my-3">
+                            <p class="text-xs text-slate-400 italic font-medium">"Yang telah menciptakanmu lalu menyempurnakan kejadianmu dan menjadikan (susunan tubuhmu) seimbang."</p>
+                            <span class="text-[10px] text-yellow-400 font-mono block mt-1">(QS. Al-Infithar: 7)</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 text-xs text-slate-300">
+                        <span class="font-bold text-purple-400">💡 Korelasi Sains:</span> Keseimbangan bentuk tubuh (seperti kupu-kupu dan ikan) mengoptimalkan fungsi gerak mekanik, aerodinamika, dan keberlangsungan hidup biologis.
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="p-6 rounded-2xl glass glass-hover transition flex flex-col justify-between" data-cat="biologi">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 rounded bg-orange-500/10 text-orange-300 border border-orange-500/20 text-xs font-mono">5. Pola Heksagon Lebah</span>
+                            <span class="text-xl">🍯</span>
+                        </div>
+                        <h4 class="font-bold text-white text-lg mb-2">Sarang Lebah Efisiensi Tinggi</h4>
+                        <div class="p-3 rounded bg-black/30 border border-white/5 my-3">
+                            <p class="text-xs text-slate-400 italic font-medium">"Dan Tuhanmu mewahyukan kepada lebah [untuk membuat sarang-sarang]..."</p>
+                            <span class="text-[10px] text-yellow-400 font-mono block mt-1">(QS. An-Nahl: 68-69)</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 text-xs text-slate-300">
+                        <span class="font-bold text-purple-400">💡 Korelasi Sains:</span> Matematika membuktikan bentuk segienam (heksagon) adalah geometri penutup ruang 2D paling efisien yang membutuhkan lilin paling sedikit namun menampung madu terbanyak.
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="p-6 rounded-2xl glass glass-hover transition flex flex-col justify-between" data-cat="fisika">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-mono">6. Pola Siklus Air</span>
+                            <span class="text-xl">🌧</span>
+                        </div>
+                        <h4 class="font-bold text-white text-lg mb-2">Siklus Hidrologi Global</h4>
+                        <div class="p-3 rounded bg-black/30 border border-white/5 my-3">
+                            <p class="text-xs text-slate-400 italic font-medium">"Dan Kami turunkan dari langit air menurut suatu ukuran [yang tepat]..."</p>
+                            <span class="text-[10px] text-yellow-400 font-mono block mt-1">(QS. Al-Mu'minun: 18)</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 text-xs text-slate-300">
+                        <span class="font-bold text-purple-400">💡 Korelasi Sains:</span> Penguapan, kondensasi, presipitasi, dan infiltrasi bekerja dalam volume yang seimbang untuk menyokong seluruh ekosistem Bumi.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: DUA REALITAS (SYAHADAH VS GHAIB) -->
+        <section id="tab-realitas" class="tab-content hidden space-y-12">
+            
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex items-center gap-2 text-fuchsia-400 font-bold tracking-wider uppercase text-sm">
+                        <span>🌓 EPISTEMOLOGI ISLAM</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-white">Klasifikasi Realitas Menurut Al-Qur'an</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        Al-Qur'an mengajarkan bahwa kenyataan itu tidak terbatas pada apa yang tampak saja. Pengetahuan dibagi menjadi dua ranah utama:
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-indigo-950/40 border border-indigo-500/20">
+                            <h4 class="font-bold text-indigo-300 flex items-center gap-2 mb-2">🔭 Alam Syahadah</h4>
+                            <p class="text-sm text-slate-300">
+                                Segala sesuatu yang dapat diindera, diukur, diamati secara fisik, dan diteliti menggunakan metode ilmiah (seperti atom, planet, DNA).
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-fuchsia-950/40 border border-fuchsia-500/20">
+                            <h4 class="font-bold text-fuchsia-300 flex items-center gap-2 mb-2">👼 Alam Ghaib</h4>
+                            <p class="text-sm text-slate-300">
+                                Realitas yang berada di luar jangkauan instrumen manusia. Diketahui murni melalui wahyu Ilahi (seperti malaikat, ruh, takdir, hari akhir).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Chart of Realities -->
+                <div class="lg:col-span-5 p-6 rounded-3xl glass text-center">
+                    <h4 class="font-bold text-white mb-4">Peta Realitas Semesta</h4>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div class="p-3 rounded-xl bg-purple-900/30 border border-purple-500/30 text-purple-300 font-bold text-sm">
+                            ALLAH ﷻ
+                        </div>
+                        <div class="text-slate-500 text-lg">↕</div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-900 border border-indigo-500/20 text-indigo-300">
+                                <span class="font-bold text-sm block mb-1">ALAM SYAHADAH</span>
+                                <span class="text-[10px] text-slate-500 block mb-2">(Dapat Diamati)</span>
+                                <ul class="space-y-1 text-slate-400 text-left">
+                                    <li>⚛️ Atom & Sel</li>
+                                    <li>🌍 Gunung & Air</li>
+                                    <li>🪐 Planet & Orbit</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-fuchsia-500/20 text-fuchsia-300">
+                                <span class="font-bold text-sm block mb-1">ALAM GHAIB</span>
+                                <span class="text-[10px] text-slate-500 block mb-2">(Melalui Wahyu)</span>
+                                <ul class="space-y-1 text-slate-400 text-left">
+                                    <li>👼 Malaikat</li>
+                                    <li>🌿 Surga & Neraka</li>
+                                    <li>📜 Lauh Mahfuz</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Game: Sorting Game -->
+            <div class="pt-8 border-t border-white/5">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-extrabold text-white">🧩 Mini Game: Klasifikasi Realitas</h3>
+                    <p class="text-sm text-slate-400 mt-1">Uji pemahaman Anda! Apakah fenomena di bawah ini termasuk Alam Syahadah (Sains/Indrawi) atau Alam Ghaib (Wahyu/Keimanan)?</p>
+                </div>
+
+                <div class="max-w-2xl mx-auto p-6 rounded-3xl glass relative">
+                    <div id="sortingGameContent" class="text-center space-y-6">
+                        <!-- Current Item card to sort -->
+                        <div class="py-8 px-6 bg-white/5 border border-white/10 rounded-2xl">
+                            <span id="gameEmoji" class="text-5xl block mb-2">✨</span>
+                            <h4 id="gameTitle" class="text-2xl font-black text-white">Memuat Game...</h4>
+                            <p id="gameDesc" class="text-sm text-slate-300 mt-2">Deksripsi singkat mengenai item ini</p>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="checkClassification('Syahadah')" class="py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold transition text-sm flex items-center justify-center gap-2">
+                                <span>🔭 Syahadah</span>
+                            </button>
+                            <button onclick="checkClassification('Ghaib')" class="py-4 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 font-bold transition text-sm flex items-center justify-center gap-2">
+                                <span>👼 Ghaib</span>
+                            </button>
+                        </div>
+
+                        <!-- Game Feedback & Score -->
+                        <div class="flex justify-between items-center text-xs text-slate-400 border-t border-white/5 pt-4">
+                            <span id="gameScore">Skor Game: 0</span>
+                            <span id="gameProgress">Sisa: 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 4: TANTANGAN KUIS INTERAKTIF -->
+        <section id="tab-kuis" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-3xl block mb-2">🏆</span>
+                <h3 class="text-3xl font-extrabold text-white">Tantangan Kuis Kosmos Pola</h3>
+                <p class="text-slate-400 text-sm mt-2">Uji seberapa dalam Anda memahami rahasia sains pola alam dan korelasi integratifnya dalam Islam.</p>
+            </div>
+
+            <!-- Quiz Main Box -->
+            <div class="max-w-3xl mx-auto p-6 md:p-8 rounded-3xl glass relative">
+                
+                <!-- Start Screen -->
+                <div id="quizStartScreen" class="text-center py-8 space-y-6">
+                    <p class="text-slate-300 leading-relaxed">Kuis ini terdiri dari <strong>10 pertanyaan interaktif</strong> dengan durasi santai. Anda akan mendapatkan feedback instan dan penjelasan setelah menjawab tiap pertanyaan.</p>
+                    <button onclick="startQuiz()" class="px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-lg transition shadow-lg shadow-purple-900/40">
+                        Mulai Kuis Sekarang ⚡
+                    </button>
+                </div>
+
+                <!-- Quiz Playing Screen -->
+                <div id="quizPlayScreen" class="hidden space-y-6">
+                    <!-- Progress bar -->
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-400 font-mono mb-2">
+                            <span id="quizIndex">Pertanyaan 1 dari 10</span>
+                            <span id="quizPercent">10% Selesai</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="quizBar" class="bg-gradient-to-r from-violet-500 to-fuchsia-500 h-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question text -->
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl">
+                        <span id="quizQuestionCategory" class="text-xs text-purple-400 font-mono uppercase block mb-1">Kategori: Sains</span>
+                        <h4 id="quizQuestion" class="text-lg md:text-xl font-bold text-slate-100">Loading Pertanyaan...</h4>
+                    </div>
+
+                    <!-- Option list -->
+                    <div id="quizOptions" class="grid gap-3">
+                        <!-- Options will dynamically insert here -->
+                    </div>
+
+                    <!-- Answer feedback and Explanation panel -->
+                    <div id="quizFeedback" class="hidden p-5 rounded-2xl border transition-all duration-300">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span id="feedbackIcon" class="text-2xl"></span>
+                            <span id="feedbackTitle" class="font-bold"></span>
+                        </div>
+                        <p id="feedbackText" class="text-xs text-slate-300 mb-4"></p>
+                        <button onclick="nextQuestion()" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm transition">
+                            Lanjut ke Pertanyaan Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Finished Screen -->
+                <div id="quizEndScreen" class="hidden text-center py-8 space-y-6">
+                    <span class="text-6xl block">🎓</span>
+                    <h4 class="text-3xl font-black text-white">Kuis Selesai!</h4>
+                    <p class="text-slate-300">Berikut adalah pencapaian belajar Anda hari ini:</p>
+                    
+                    <div class="flex justify-center gap-8 py-4">
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 min-w-[120px]">
+                            <span class="text-slate-400 text-xs font-mono block">Skor Akhir</span>
+                            <span id="finalScore" class="text-4xl font-extrabold text-purple-400">0</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 min-w-[120px]">
+                            <span class="text-slate-400 text-xs font-mono block">Benar</span>
+                            <span id="finalCorrect" class="text-4xl font-extrabold text-emerald-400">0 / 10</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-purple-950/40 border border-purple-500/20 max-w-md mx-auto">
+                        <p id="quizEvaluation" class="text-sm text-purple-200"></p>
+                    </div>
+
+                    <div class="flex justify-center gap-4 pt-4">
+                        <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold transition">Ulangi Kuis 🔄</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-cosmic-950/80 py-8 px-4 text-center text-xs text-slate-500 mt-16">
+        <p class="mb-2">© 2026 Kosmos Pola Interactive Module. Dibuat Menggunakan Pendekatan Integrasi Sains-Islam.</p>
+        <p class="max-w-xl mx-auto">Sains menjelaskan <strong class="text-slate-400">bagaimana</strong> pola alam bekerja secara matematis, sedangkan Al-Qur'an mengarahkan jiwa untuk memahami <strong class="text-slate-400">siapa</strong> yang merancangnya.</p>
+    </footer>
+
+    <!-- Audio Synth Engine & App Logic in JavaScript -->
+    <script>
+        // --- Web Audio API Synth Engine ---
+        let audioMuted = false;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function toggleMute() {
+            audioMuted = !audioMuted;
+            document.getElementById('soundIcon').innerText = audioMuted ? "❌" : "🔊";
+            document.getElementById('soundLabel').innerText = audioMuted ? "Suara Senyap" : "Suara Aktif";
+            playClick();
+        }
+
+        function playSound(type) {
+            if (audioMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            let now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, now);
+                osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } 
+            else if (type === 'correct') {
+                // Happy chord
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.linearRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } 
+            else if (type === 'incorrect') {
+                // Deep buzzer
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.linearRampToValueAtTime(0.001, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.26);
+            }
+            else if (type === 'success') {
+                // Triumphant arpeggio
+                let freqs = [261.63, 329.63, 392.00, 523.25, 659.25, 1046.50]; // Arpeggio C Major
+                freqs.forEach((freq, idx) => {
+                    let oscNote = audioCtx.createOscillator();
+                    let gainNote = audioCtx.createGain();
+                    oscNote.connect(gainNote);
+                    gainNote.connect(audioCtx.destination);
+                    oscNote.type = 'sine';
+                    oscNote.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gainNote.gain.setValueAtTime(0.08, now + idx * 0.08);
+                    gainNote.gain.linearRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+                    oscNote.start(now + idx * 0.08);
+                    oscNote.stop(now + idx * 0.08 + 0.55);
+                });
+            }
+        }
+
+        function playClick() { playSound('click'); }
+
+
+        // --- TAB NAVIGATION SYSTEM ---
+        function switchTab(tabId) {
+            playClick();
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+            // Remove active style from tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-purple-400', 'border-purple-500');
+                btn.classList.add('text-slate-400', 'border-transparent');
+            });
+
+            // Show current active tab content
+            document.getElementById(tabId).classList.remove('hidden');
+            // Add active styles to clicked tab
+            document.getElementById('btn-' + tabId).classList.add('text-purple-400', 'border-purple-500');
+            document.getElementById('btn-' + tabId).classList.remove('text-slate-400', 'border-transparent');
+
+            // Trigger redraw on canvases if active tab is sains
+            if (tabId === 'tab-sains') {
+                drawFractal();
+                drawFibonacci();
+            }
+        }
+
+
+        // --- MATH RENDER HELPER ---
+        function renderMathForElement(elementId, htmlContent) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.innerHTML = htmlContent;
+            if (window.renderMathInElement) {
+                try {
+                    window.renderMathInElement(el, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                } catch (err) {
+                    console.error("KaTeX Auto-render error:", err);
+                }
+            }
+        }
+
+
+        // --- SIMULATION 1: FRACTAL TREE ---
+        const canvasFractal = document.getElementById('canvasFractal');
+        const ctxFractal = canvasFractal.getContext('2d');
+
+        function drawFractal() {
+            const angleVal = parseInt(document.getElementById('inputAngle').value);
+            const depthVal = parseInt(document.getElementById('inputDepth').value);
+            
+            document.getElementById('valDepth').innerText = depthVal;
+            renderMathForElement('valAngle', `$${angleVal}^\\circ$`);
+
+            ctxFractal.clearRect(0, 0, canvasFractal.width, canvasFractal.height);
+            // Translate origin to middle bottom
+            ctxFractal.save();
+            ctxFractal.translate(canvasFractal.width / 2, canvasFractal.height - 20);
+            branch(80, angleVal * Math.PI / 180, depthVal);
+            ctxFractal.restore();
+        }
+
+        function branch(len, angleRad, depth) {
+            ctxFractal.beginPath();
+            ctxFractal.moveTo(0, 0);
+            ctxFractal.lineTo(0, -len);
+            
+            // Branch styling transition based on depth
+            ctxFractal.lineWidth = depth * 0.7;
+            ctxFractal.strokeStyle = `hsl(${100 + depth * 15}, 70%, ${45 + depth * 2}%)`;
+            ctxFractal.stroke();
+
+            ctxFractal.translate(0, -len);
+
+            if (depth > 0) {
+                ctxFractal.save();
+                ctxFractal.rotate(angleRad);
+                branch(len * 0.75, angleRad, depth - 1);
+                ctxFractal.restore();
+
+                ctxFractal.save();
+                ctxFractal.rotate(-angleRad);
+                branch(len * 0.75, angleRad, depth - 1);
+                ctxFractal.restore();
+            }
+        }
+
+        function updateFractal() {
+            drawFractal();
+        }
+
+
+        // --- SIMULATION 2: FIBONACCI PHYLLOTAXIS ---
+        const canvasFib = document.getElementById('canvasFibonacci');
+        const ctxFib = canvasFib.getContext('2d');
+
+        function drawFibonacci() {
+            const rotateVal = parseFloat(document.getElementById('inputRotate').value);
+            
+            let displayLabel = `$${rotateVal}^\\circ$`;
+            if (rotateVal === 137.5) {
+                displayLabel += " (Sudut Emas $\\phi$)";
+            }
+            renderMathForElement('valRotate', displayLabel);
+
+            ctxFib.clearRect(0, 0, canvasFib.width, canvasFib.height);
+            
+            const centerX = canvasFib.width / 2;
+            const centerY = canvasFib.height / 2;
+            const numDots = 300;
+            const c = 7; // Scaling factor
+            const angleRad = rotateVal * (Math.PI / 180);
+
+            for (let i = 0; i < numDots; i++) {
+                // Golden spiral polar coordinates: r = c * sqrt(n), theta = n * angle
+                let r = c * Math.sqrt(i);
+                let theta = i * angleRad;
+
+                let x = centerX + r * Math.cos(theta);
+                let y = centerY + r * Math.sin(theta);
+
+                ctxFib.beginPath();
+                ctxFib.arc(x, y, 4, 0, 2 * Math.PI);
+                
+                // Colors representing the visual density
+                ctxFib.fillStyle = `hsl(${260 + i * 0.25}, 85%, 60%)`;
+                ctxFib.fill();
+            }
+        }
+
+        function updateFibonacci() {
+            drawFibonacci();
+        }
+
+        function resetAngle(angle) {
+            playClick();
+            document.getElementById('inputRotate').value = angle;
+            drawFibonacci();
+        }
+
+
+        // --- DIRECTORY FILTERING ---
+        function filterKauniyah(cat) {
+            playClick();
+            
+            // Adjust Active styles in buttons
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition";
+            });
+            event.target.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-purple-600 text-white transition";
+
+            // Hide/Show items
+            document.querySelectorAll('#kauniyahContainer > div').forEach(card => {
+                if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+
+        // --- MINI-GAME: SYAHADAH VS GHAIB ---
+        const gameItems = [
+            { title: "Molekul DNA", emoji: "🧬", type: "Syahadah", desc: "Materi pembawa informasi genetik makhluk hidup yang dapat diamati dengan mikroskop elektron." },
+            { title: "Malaikat Jibril", emoji: "👼", type: "Ghaib", desc: "Utusan Allah yang membawa wahyu kepada para rasul, tidak dapat diindera tetapi wajib diimani." },
+            { title: "Gaya Gravitasi", emoji: "🍎", type: "Syahadah", desc: "Gaya tak terlihat namun efek penarikannya dapat diukur dan disimulasikan dalam rumus fisika." },
+            { title: "Surga & Neraka", emoji: "🌿", type: "Ghaib", desc: "Tempat balasan hakiki di akhirat kelak, informasinya mutlak diperoleh melalui wahyu (kitab suci)." },
+            { title: "Kristal Garam", emoji: "🧂", type: "Syahadah", desc: "Struktur geometris kubus yang teratur dari klorida natrium, dapat diobservasi di lab kimia." },
+            { title: "Lauh Mahfuz", emoji: "📜", type: "Ghaib", desc: "Kitab tempat Allah menuliskan seluruh skenario ketetapan (takdir) semesta sebelum diciptakan." },
+            { title: "Orbit Planet Jupiter", emoji: "🪐", type: "Syahadah", desc: "Lintasan gerak planet raksasa mengelilingi matahari yang dapat dihitung posisinya secara astronomis." },
+            { title: "Hari Kebangkitan", emoji: "⚰️", type: "Ghaib", desc: "Peristiwa dibangkitkannya seluruh manusia dari kubur setelah ditiupnya sangkakala." }
+        ];
+
+        let gameIndex = 0;
+        let gameScore = 0;
+
+        function loadGameItem() {
+            const item = gameItems[gameIndex];
+            document.getElementById('gameEmoji').innerText = item.emoji;
+            document.getElementById('gameTitle').innerText = item.title;
+            document.getElementById('gameDesc').innerText = item.desc;
+            document.getElementById('gameProgress').innerText = `Sisa: ${gameItems.length - gameIndex}`;
+            document.getElementById('gameScore').innerText = `Skor Game: ${gameScore}`;
+        }
+
+        function checkClassification(chosenType) {
+            const correctType = gameItems[gameIndex].type;
+            if (chosenType === correctType) {
+                playSound('correct');
+                gameScore += 10;
+                alert(`Benar! 🎯 ${gameItems[gameIndex].title} merupakan bagian dari Alam ${correctType}.`);
+            } else {
+                playSound('incorrect');
+                alert(`Kurang tepat! 💡 ${gameItems[gameIndex].title} termasuk dalam Alam ${correctType}.`);
+            }
+
+            gameIndex++;
+            if (gameIndex < gameItems.length) {
+                loadGameItem();
+            } else {
+                playSound('success');
+                alert(`Selesai! 🎉 Anda menyelesaikan game klasifikasi dengan skor: ${gameScore} / 80.`);
+                gameIndex = 0;
+                gameScore = 0;
+                loadGameItem();
+            }
+        }
+
+
+        // --- KUIS INTERAKTIF SYSTEM ---
+        const quizData = [
+            {
+                category: "Fisika & Matematika",
+                question: "Mengapa kristal garam selalu membentuk pola geometri kubus?",
+                options: [
+                    { text: "A. Karena molekul garam memilih bentuk yang paling indah.", correct: false },
+                    { text: "B. Karena susunan ikatan atom tersebut paling stabil secara energi berdasarkan gaya elektromagnetik.", correct: true },
+                    { text: "C. Karena ada instruksi genetika di dalam kristal garam.", correct: false },
+                    { text: "D. Sifatnya acak dan kebetulan saja selalu membentuk kubus.", correct: false }
+                ],
+                explanation: "Kristal garam berbentuk kubus karena susunan ikatan ion Na+ dan Cl- merupakan konfigurasi geometris yang paling stabil dengan energi potensial paling rendah."
+            },
+            {
+                category: "Filsafat & Sains",
+                question: "Fisikawan yang menyebut keajaiban keteraturan hukum fisika dan matematika di alam sebagai 'The unreasonable effectiveness of mathematics' adalah...",
+                options: [
+                    { text: "A. Albert Einstein", correct: false },
+                    { text: "B. Isaac Newton", correct: false },
+                    { text: "C. Eugene Wigner", correct: true },
+                    { text: "D. Stephen Hawking", correct: false }
+                ],
+                explanation: "Eugene Wigner, pemenang Nobel Fisika, menyoroti betapa ajaibnya hukum matematika ciptaan pikiran manusia dapat bekerja sangat akurat meramalkan dunia fisik."
+            },
+            {
+                category: "Biologi Efisiensi",
+                question: "Apa tujuan utama pola rekursif percabangan yang efisien pada pohon secara biologis?",
+                options: [
+                    { text: "A. Mengurangi berat total pohon agar tidak roboh.", correct: false },
+                    { text: "B. Mempermudah hewan pemakan daun hinggap.", correct: false },
+                    { text: "C. Memaksimalkan penyerapan cahaya matahari, mengalirkan air, dan menopang daun secara optimal.", correct: true },
+                    { text: "D. Menghasilkan getah lebih banyak untuk perlindungan diri.", correct: false }
+                ],
+                explanation: "Sistem percabangan pohon didesain secara efisien agar luas permukaan daun yang menerima fotosintesis maksimal dengan modal energi batang sehemat mungkin."
+            },
+            {
+                category: "Integrasi Sains-Islam",
+                question: "Dalam sudut pandang Islam, keteraturan alam yang berupa hukum sebab-akibat konstan disebut dengan istilah...",
+                options: [
+                    { text: "A. Sunnatullah (Hukum Allah)", correct: true },
+                    { text: "B. Qadar mutlak", correct: false },
+                    { text: "C. Ayat Ghaibiyah", correct: false },
+                    { text: "D. Ma'rifatullah", correct: false }
+                ],
+                explanation: "Hukum alam yang konstan (seperti air mengalir ke bawah, gravitasi) adalah Sunnatullah, yaitu cara Allah mengatur dan menjaga kestabilan mekanisme fisika alam."
+            },
+            {
+                category: "Matematika Alam",
+                question: "Pola sarang lebah yang berupa heksagon (segi enam) adalah pola terbaik karena...",
+                options: [
+                    { text: "A. Lebah meniru pola kristal kuarsa.", correct: false },
+                    { text: "B. Lebih mudah digambar oleh insting lebah.", correct: false },
+                    { text: "C. Geometri heksagon adalah penutup ruang paling efisien, menghemat penggunaan lilin lebah dan memuat madu terbanyak.", correct: true },
+                    { text: "D. Segienam menghasilkan tekanan udara yang hangat di dalam sarang.", correct: false }
+                ],
+                explanation: "Secara geometris (the honeycomb conjecture), segienam membuktikan keliling terkecil untuk menutupi bidang datar dibanding segitiga atau persegi, sehingga menghemat bahan baku sarang lebah."
+            },
+            {
+                category: "Epistemologi Islam",
+                question: "Manakah di bawah ini yang diklasifikasikan sebagai 'Ayat Ghaibiyah' dalam realitas Islam?",
+                options: [
+                    { text: "A. Siklus hidrologi air hujan", correct: false },
+                    { text: "B. Keberadaan malaikat dan Lauh Mahfuz", correct: true },
+                    { text: "C. Bentuk spiral galaksi bimasakti", correct: false },
+                    { text: "D. Susunan simetri pada sayap kupu-kupu", correct: false }
+                ],
+                explanation: "Keberadaan malaikat dan Lauh Mahfuz tidak bisa diukur oleh teleskop atau mikroskop, melainkan bagian dari Alam Ghaib yang wajib diyakini bersumber dari Wahyu mutlak."
+            },
+            {
+                category: "Kosmologi",
+                question: "Apa faktor fisika yang melahirkan pola lengan spiral yang anggun pada galaksi?",
+                options: [
+                    { text: "A. Dorongan energi gaib dari pusat semesta.", correct: false },
+                    { text: "B. Tarikan gravitasi, momentum sudut, distribusi massa, dan dinamika bintang yang saling berinteraksi.", correct: true },
+                    { text: "C. Karena planet menyerap energi bintang di sekitarnya.", correct: false },
+                    { text: "D. Hanya berupa ilusi optik karena keterbatasan lensa teleskop.", correct: false }
+                ],
+                explanation: "Lengan spiral galaksi terbentuk secara alami akibat hukum Newton/Einstein tentang gravitasi yang bercampur dengan momentum sudut putaran materi antarbintang."
+            },
+            {
+                category: "Integrasi Sains-Islam",
+                question: "Al-Qur'an mengajak manusia mengamati langit, bumi, dan pergantian siang-malam sebagai 'Ayat'. Apa arti kata 'Ayat' dalam konteks ini?",
+                options: [
+                    { text: "A. Kalimat dalam buku ilmiah.", correct: false },
+                    { text: "B. Tanda-tanda kekuasaan dan kebijaksanaan Sang Pencipta.", correct: true },
+                    { text: "C. Ramalan masa depan Bumi.", correct: false },
+                    { text: "D. Batas wilayah teritorial alam.", correct: false }
+                ],
+                explanation: "Ayat Kauniyah berarti seluruh tanda berupa fenomena alam semesta yang menuntun akal manusia yang berpikir untuk menyadari kehadiran Sang Perancang (Allah)."
+            },
+            {
+                category: "Fisika Alam",
+                question: "Mengapa alam cenderung bergerak menuju keseimbangan (mizan), seperti air mengalir ke bawah atau benda panas mendingin?",
+                options: [
+                    { text: "A. Karena alam berproses menuju kepunahan total.", correct: false },
+                    { text: "B. Setiap sistem fisik di alam secara inheren bergerak meminimalkan energi menuju titik stabil.", correct: true },
+                    { text: "C. Karena ada gaya magnet rahasia di dalam bumi.", correct: false },
+                    { text: "D. Gerak acak yang tidak mempunyai aturan yang pasti.", correct: false }
+                ],
+                explanation: "Hukum termodinamika dan minimisasi energi potensial memastikan bahwa semua energi cenderung menyebar secara merata demi tercapainya kesetimbangan alamiah."
+            },
+            {
+                category: "Prinsip Integrasi",
+                question: "Bagaimanakah integrasi cara pandang sains dan iman dalam memandang matematika di alam semesta?",
+                options: [
+                    { text: "A. Sains memodelkan 'Bagaimana' pola mekanis bekerja; Iman menjawab 'Siapa' yang mendesain keteraturan hukum tersebut.", correct: true },
+                    { text: "B. Matematika dianggap sebagai tuhan pencipta pola alam sesungguhnya.", correct: false },
+                    { text: "C. Al-Qur'an berisi kumpulan rumus-rumus fisika kuantum yang sudah lengkap secara detail.", correct: false },
+                    { text: "D. Sains dan Teologi bertentangan mutlak dan tidak akan pernah selaras dalam memandang alam.", correct: false }
+                ],
+                explanation: "Sains berfokus pada mekanisme fisik materi (how), sedangkan iman/filsafat menjawab tujuan keberadaan alam dan identitas Sang Pembuat Aturan (why)."
+            }
+        ];
+
+        let quizCurrentIndex = 0;
+        let quizScore = 0;
+        let quizAnswers = []; // Save user answers (true/false)
+
+        function startQuiz() {
+            playClick();
+            document.getElementById('quizStartScreen').classList.add('hidden');
+            document.getElementById('quizPlayScreen').classList.remove('hidden');
+            quizCurrentIndex = 0;
+            quizScore = 0;
+            quizAnswers = [];
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[quizCurrentIndex];
+            
+            // Update UI progress
+            document.getElementById('quizIndex').innerText = `Pertanyaan ${quizCurrentIndex + 1} dari ${quizData.length}`;
+            const percent = ((quizCurrentIndex + 1) / quizData.length) * 100;
+            document.getElementById('quizPercent').innerText = `${Math.round(percent)}% Selesai`;
+            document.getElementById('quizBar').style.width = `${percent}%`;
+
+            // Setup question text
+            document.getElementById('quizQuestionCategory').innerText = `Kategori: ${data.category}`;
+            document.getElementById('quizQuestion').innerText = data.question;
+
+            // Generate option buttons
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-white/10 bg-white/5 hover:bg-purple-950/30 hover:border-purple-500/50 transition-all duration-200 text-sm md:text-base";
+                btn.innerText = opt.text;
+                btn.onclick = () => selectOption(opt.correct, btn);
+                optionsDiv.appendChild(btn);
+            });
+
+            // Hide feedback panel
+            document.getElementById('quizFeedback').classList.add('hidden');
+        }
+
+        function selectOption(isCorrect, buttonElem) {
+            // Disable other buttons to prevent multiple clicks
+            const buttons = document.getElementById('quizOptions').getElementsByTagName('button');
+            for (let b of buttons) {
+                b.disabled = true;
+                b.classList.add('opacity-50');
+            }
+
+            buttonElem.classList.remove('opacity-50');
+
+            const feedbackPanel = document.getElementById('quizFeedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackText = document.getElementById('feedbackText');
+
+            if (isCorrect) {
+                playSound('correct');
+                quizScore += 10;
+                quizAnswers.push(true);
+                buttonElem.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-300');
+                
+                feedbackPanel.className = "p-5 rounded-2xl border border-emerald-500/40 bg-emerald-950/30 text-emerald-200 transition-all duration-300 mt-4";
+                feedbackIcon.innerText = "🎯";
+                feedbackTitle.innerText = "Jawaban Anda Benar!";
+            } else {
+                playSound('incorrect');
+                quizAnswers.push(false);
+                buttonElem.classList.add('bg-rose-950/60', 'border-rose-500', 'text-rose-300');
+                
+                // Highlight correct option in green
+                const data = quizData[quizCurrentIndex];
+                const correctIdx = data.options.findIndex(o => o.correct);
+                buttons[correctIdx].classList.remove('opacity-50');
+                buttons[correctIdx].classList.add('bg-emerald-950/40', 'border-emerald-500/50', 'text-emerald-300');
+
+                feedbackPanel.className = "p-5 rounded-2xl border border-rose-500/40 bg-rose-950/30 text-rose-200 transition-all duration-300 mt-4";
+                feedbackIcon.innerText = "❌";
+                feedbackTitle.innerText = "Jawaban Kurang Tepat!";
+            }
+
+            feedbackText.innerHTML = `<strong>Penjelasan:</strong> ${quizData[quizCurrentIndex].explanation}`;
+            feedbackPanel.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playClick();
+            quizCurrentIndex++;
+            if (quizCurrentIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            playSound('success');
+            document.getElementById('quizPlayScreen').classList.add('hidden');
+            document.getElementById('quizEndScreen').classList.remove('hidden');
+
+            document.getElementById('finalScore').innerText = quizScore;
+            
+            const correctCount = quizAnswers.filter(ans => ans === true).length;
+            document.getElementById('finalCorrect').innerText = `${correctCount} / ${quizData.length}`;
+
+            // Provide evaluation sentence
+            let evalMsg = "";
+            if (quizScore >= 90) {
+                evalMsg = "Luar Biasa! 🌌 Anda menguasai pemahaman pola kosmologi dan integrasi sains-islam dengan sempurna.";
+            } else if (quizScore >= 70) {
+                evalMsg = "Kerja Bagus! 👍 Pemahaman Anda sudah sangat solid. Anda mampu membedakan dengan baik logika keteraturan alam dan klasifikasi realitasnya.";
+            } else {
+                evalMsg = "Ayo Belajar Lagi! 📖 Tinjau ulang modul, lihat kembali visualisasi simulasi pohon & fibonacci untuk mempertajam pemahaman pola.";
+            }
+            document.getElementById('quizEvaluation').innerText = evalMsg;
+        }
+
+        function resetQuiz() {
+            playClick();
+            document.getElementById('quizEndScreen').classList.add('hidden');
+            document.getElementById('quizStartScreen').classList.remove('hidden');
+        }
+
+
+        // --- ON INITIAL LOAD ---
+        window.onload = function() {
+            // Draw simulations first time
+            drawFractal();
+            drawFibonacci();
+            
+            // Init Game
+            loadGameItem();
+        };
+
+    </script>
+</body>
+</html>
